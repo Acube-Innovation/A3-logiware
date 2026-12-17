@@ -1,0 +1,65 @@
+{
+ "doctype": "DocType",
+ "name": "Supply Contract Period",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "trips",
+   "fieldtype": "Int",
+   "label": "Trips",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Qty",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "period_start",
+  "period_end",
+  "trips",
+  "qty",
+  "amount",
+  "sales_invoice"
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 12:00:00.000000",
+ "track_changes": 1,
+ "istable": 1,
+ "editable_grid": 0
+}

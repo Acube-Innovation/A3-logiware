@@ -1,0 +1,55 @@
+{
+ "doctype": "DocType",
+ "name": "Customer Material Request Item",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Material",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Int",
+   "label": "Qty",
+   "default": "1",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "packaging",
+   "fieldtype": "Link",
+   "label": "Packaging",
+   "options": "Cargo Packaging",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "in_list_view": 1,
+   "description": "Weight of the whole line"
+  }
+ ],
+ "field_order": [
+  "item",
+  "qty",
+  "packaging",
+  "weight_kg"
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 21:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 21:00:00.000000",
+ "istable": 1,
+ "editable_grid": 1
+}

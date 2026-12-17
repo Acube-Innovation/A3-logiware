@@ -1,0 +1,518 @@
+{
+ "doctype": "DocType",
+ "name": "Material Supply Order",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "MSO-.YYYY.-.####",
+   "default": "MSO-.YYYY.-.####",
+   "hidden": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Data",
+   "label": "Department",
+   "default": "Material Supply"
+  },
+  {
+   "fieldname": "col_h1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "order_date",
+   "fieldtype": "Date",
+   "label": "Order Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "provision",
+   "fieldtype": "Select",
+   "label": "Provision",
+   "options": "Drop & Ship\nPredefined Route\nProject Booking",
+   "default": "Drop & Ship",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col_h2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supply_route",
+   "fieldtype": "Link",
+   "label": "Predefined Route",
+   "options": "Supply Route",
+   "depends_on": "eval:doc.provision=='Predefined Route'",
+   "mandatory_depends_on": "eval:doc.provision=='Predefined Route'"
+  },
+  {
+   "fieldname": "rate_contract",
+   "fieldtype": "Link",
+   "label": "Project Contract",
+   "options": "Supply Contract",
+   "depends_on": "eval:doc.provision=='Project Booking'",
+   "mandatory_depends_on": "eval:doc.provision=='Project Booking'"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nTo Deliver\nIn Transit\nDelivered\nInvoiced\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "sec_start",
+   "fieldtype": "Section Break",
+   "label": "Start Point"
+  },
+  {
+   "fieldname": "start_yard",
+   "fieldtype": "Link",
+   "label": "Start Yard",
+   "options": "Location",
+   "reqd": 1,
+   "description": "Company yard. Used for mileage only"
+  },
+  {
+   "fieldname": "col_s1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sec_pickup",
+   "fieldtype": "Section Break",
+   "label": "Pickup Point"
+  },
+  {
+   "fieldname": "pickup_party_type",
+   "fieldtype": "Select",
+   "label": "Pickup Party Type",
+   "options": "Supplier\nCustomer\nCompany",
+   "default": "Supplier",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pickup_party",
+   "fieldtype": "Dynamic Link",
+   "label": "Pickup Party",
+   "options": "pickup_party_type",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "pickup_site",
+   "fieldtype": "Link",
+   "label": "Pickup Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_p1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pickup_item",
+   "fieldtype": "Link",
+   "label": "Pickup Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pickup_qty",
+   "fieldtype": "Float",
+   "label": "Pickup Qty",
+   "default": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pickup_uom",
+   "fieldtype": "Link",
+   "label": "Pickup UOM",
+   "options": "UOM",
+   "fetch_from": "pickup_item.stock_uom",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pickup_ref",
+   "fieldtype": "Data",
+   "label": "Pickup Ref #",
+   "description": "Supplier ticket, goes on the Purchase Order"
+  },
+  {
+   "fieldname": "sec_delivery",
+   "fieldtype": "Section Break",
+   "label": "Delivery Point"
+  },
+  {
+   "fieldname": "delivery_party_type",
+   "fieldtype": "Select",
+   "label": "Delivery Party Type",
+   "options": "Customer\nDumpyard",
+   "default": "Customer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_party",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "depends_on": "eval:doc.delivery_party_type=='Customer'",
+   "mandatory_depends_on": "eval:doc.delivery_party_type=='Customer'",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "delivery_site",
+   "fieldtype": "Link",
+   "label": "Delivery Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_ref",
+   "fieldtype": "Data",
+   "label": "Delivery Ref #",
+   "allow_on_submit": 1,
+   "description": "Weighbridge / customer ticket, goes on the Sales Order"
+  },
+  {
+   "fieldname": "col_d1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_item",
+   "fieldtype": "Link",
+   "label": "Delivery Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_qty",
+   "fieldtype": "Float",
+   "label": "Planned Qty",
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_uom",
+   "fieldtype": "Link",
+   "label": "Delivery UOM",
+   "options": "UOM",
+   "fetch_from": "delivery_item.stock_uom",
+   "read_only": 1
+  },
+  {
+   "fieldname": "actual_delivery_qty",
+   "fieldtype": "Float",
+   "label": "Actual Delivered Qty",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_vehicle",
+   "fieldtype": "Section Break",
+   "label": "Vehicle and Trip"
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Vehicle",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Employee",
+   "reqd": 1,
+   "fetch_from": "vehicle.employee",
+   "fetch_if_empty": 1
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name",
+   "fetch_from": "driver.employee_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_v1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "return_yard",
+   "fieldtype": "Link",
+   "label": "Return Yard",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trip_status",
+   "fieldtype": "Select",
+   "label": "Trip Status",
+   "options": "Assigned\nAcknowledged\nIn Transit\nDelivered",
+   "default": "Assigned",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "delivered_on",
+   "fieldtype": "Datetime",
+   "label": "Delivered On",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_cost",
+   "fieldtype": "Section Break",
+   "label": "Rates and Profit"
+  },
+  {
+   "fieldname": "sale_rate",
+   "fieldtype": "Currency",
+   "label": "Sale Rate"
+  },
+  {
+   "fieldname": "buy_rate",
+   "fieldtype": "Currency",
+   "label": "Buy Rate"
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (KM)",
+   "description": "Left at 0 it is worked out from the route or the site GPS"
+  },
+  {
+   "fieldname": "col_c1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sale_amount",
+   "fieldtype": "Currency",
+   "label": "Sale Amount",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_amount",
+   "fieldtype": "Currency",
+   "label": "Purchase Amount",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "mileage_cost",
+   "fieldtype": "Currency",
+   "label": "Mileage Cost",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_c2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "driver_cost",
+   "fieldtype": "Currency",
+   "label": "Driver Cost",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "depreciation_cost",
+   "fieldtype": "Currency",
+   "label": "Depreciation Cost",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_profit",
+   "fieldtype": "Currency",
+   "label": "Net Profit",
+   "allow_on_submit": 1,
+   "in_list_view": 1,
+   "bold": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_docs",
+   "fieldtype": "Section Break",
+   "label": "Documents",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "col_x1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "purchase_order",
+   "fieldtype": "Link",
+   "label": "Purchase Order",
+   "options": "Purchase Order",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "purchase_invoice",
+   "fieldtype": "Link",
+   "label": "Purchase Invoice",
+   "options": "Purchase Invoice",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Material Supply Order",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "field_order": [
+  "naming_series",
+  "company",
+  "department",
+  "col_h1",
+  "order_date",
+  "provision",
+  "col_h2",
+  "supply_route",
+  "rate_contract",
+  "status",
+  "sec_start",
+  "start_yard",
+  "col_s1",
+  "sec_pickup",
+  "pickup_party_type",
+  "pickup_party",
+  "pickup_site",
+  "col_p1",
+  "pickup_item",
+  "pickup_qty",
+  "pickup_uom",
+  "pickup_ref",
+  "sec_delivery",
+  "delivery_party_type",
+  "delivery_party",
+  "delivery_site",
+  "delivery_ref",
+  "col_d1",
+  "delivery_item",
+  "delivery_qty",
+  "delivery_uom",
+  "actual_delivery_qty",
+  "sec_vehicle",
+  "vehicle",
+  "driver",
+  "driver_name",
+  "col_v1",
+  "return_yard",
+  "trip_status",
+  "delivered_on",
+  "sec_cost",
+  "sale_rate",
+  "buy_rate",
+  "distance_km",
+  "col_c1",
+  "sale_amount",
+  "purchase_amount",
+  "mileage_cost",
+  "col_c2",
+  "driver_cost",
+  "depreciation_cost",
+  "net_profit",
+  "sec_docs",
+  "sales_order",
+  "sales_invoice",
+  "col_x1",
+  "purchase_order",
+  "purchase_invoice",
+  "amended_from"
+ ],
+ "permissions": [
+  {
+   "role": "Material Supply Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "delete": 1
+  },
+  {
+   "role": "Material Supply User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 12:00:00.000000",
+ "track_changes": 1,
+ "is_submittable": 1,
+ "autoname": "naming_series:",
+ "title_field": "delivery_site",
+ "search_fields": "pickup_party,delivery_party,vehicle"
+}

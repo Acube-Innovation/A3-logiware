@@ -1,0 +1,18 @@
+{
+ "add_total_row": 1,
+ "creation": "2026-12-16 12:00:00.000000",
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "is_standard": "Yes",
+ "modified": "2026-12-16 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "A3 Logiware",
+ "name": "Vehicle Trips Summary",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Material Supply Order",
+ "report_name": "Vehicle Trips Summary",
+ "report_type": "Script Report",
+ "roles": [{"role": "Material Supply Manager"}, {"role": "Material Supply User"}, {"role": "System Manager"}]
+}

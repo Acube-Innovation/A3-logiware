@@ -1,0 +1,79 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Booking Service",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "vehicle_row",
+   "fieldtype": "Int",
+   "label": "Vehicle Line",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Line # in the Vehicles table"
+  },
+  {
+   "fieldname": "side",
+   "fieldtype": "Select",
+   "label": "Side",
+   "options": "Pickup\nDrop",
+   "default": "Pickup",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "service_item",
+   "fieldtype": "Link",
+   "label": "Service",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Float",
+   "label": "Qty",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "crew",
+   "fieldtype": "Small Text",
+   "label": "Crew",
+   "description": "Names of the people doing the service"
+  }
+ ],
+ "field_order": [
+  "vehicle_row",
+  "side",
+  "service_item",
+  "qty",
+  "rate",
+  "amount",
+  "crew"
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 18:00:00.000000",
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

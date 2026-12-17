@@ -1,0 +1,22 @@
+/* A3 Logiware brand on the Frappe desk: logo orange, amber, sky blue */
+:root, [data-theme="light"], [data-theme="dark"] {
+	--lw-orange: #faa71a;
+	--lw-amber: #fdbf48;
+	--lw-blue: #36baec;
+	--primary: #faa71a;
+	--primary-color: #faa71a;
+	--btn-primary: #f39c0b;
+	--blue-500: #36baec;
+	--blue-600: #1ea6db;
+	--text-on-blue: #fff;
+}
+.btn-primary, .btn-primary:hover, .btn-primary:focus { background-color: var(--btn-primary) !important; border-color: var(--btn-primary) !important; color: #fff !important; }
+.navbar .app-logo { max-height: 26px; }
+.indicator-pill.orange, .indicator-pill.yellow { font-weight: 600; }
+a.underline, .form-link-title, .ql-editor a { color: #1793c5; }
+.sidebar-item-container .standard-sidebar-item.selected { background: rgba(250, 167, 26, 0.14); }
+.navbar .navbar-brand { margin-right: 6px; }
+.lw-portal-btn { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; margin-right: auto; border-radius: 8px;
+	background: rgba(250, 167, 26, 0.15); color: #c97f06; transition: background .15s, color .15s; }
+.lw-portal-btn svg { width: 18px; height: 18px; fill: currentColor; }
+.lw-portal-btn:hover, .lw-portal-btn:focus-visible { background: #faa71a; color: #fff; text-decoration: none; }

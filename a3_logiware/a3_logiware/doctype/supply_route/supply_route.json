@@ -1,0 +1,145 @@
+{
+ "doctype": "DocType",
+ "name": "Supply Route",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "route_name",
+   "fieldtype": "Data",
+   "label": "Route Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier",
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pickup_site",
+   "fieldtype": "Link",
+   "label": "Pickup Site",
+   "options": "Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delivery_site",
+   "fieldtype": "Link",
+   "label": "Delivery Site",
+   "options": "Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (KM)",
+   "description": "Start yard to pickup to delivery, used for mileage"
+  },
+  {
+   "fieldname": "sec_items",
+   "fieldtype": "Section Break",
+   "label": "Items and Rates"
+  },
+  {
+   "fieldname": "pickup_item",
+   "fieldtype": "Link",
+   "label": "Pickup Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "buy_rate",
+   "fieldtype": "Currency",
+   "label": "Buy Rate"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_item",
+   "fieldtype": "Link",
+   "label": "Delivery Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "sale_rate",
+   "fieldtype": "Currency",
+   "label": "Sale Rate",
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "route_name",
+  "customer",
+  "supplier",
+  "disabled",
+  "col1",
+  "pickup_site",
+  "delivery_site",
+  "distance_km",
+  "sec_items",
+  "pickup_item",
+  "buy_rate",
+  "col2",
+  "delivery_item",
+  "sale_rate"
+ ],
+ "permissions": [
+  {
+   "role": "Material Supply Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Material Supply User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 12:00:00.000000",
+ "track_changes": 1,
+ "autoname": "ROUTE-.####",
+ "title_field": "route_name",
+ "show_title_field_in_link": 1,
+ "search_fields": "customer,pickup_site,delivery_site"
+}

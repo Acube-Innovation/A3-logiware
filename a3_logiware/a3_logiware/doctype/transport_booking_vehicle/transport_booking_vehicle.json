@@ -1,0 +1,145 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Booking Vehicle",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "vehicle_type",
+   "fieldtype": "Link",
+   "label": "Vehicle Type",
+   "options": "Transport Vehicle Type",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "pickup",
+   "fieldtype": "Link",
+   "label": "Pickup",
+   "options": "Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "drop",
+   "fieldtype": "Link",
+   "label": "Drop",
+   "options": "Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cost",
+   "fieldtype": "Currency",
+   "label": "Cost",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remark",
+   "fieldtype": "Small Text",
+   "label": "Remark"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pickup_company",
+   "fieldtype": "Link",
+   "label": "Pickup Company",
+   "options": "Transport Company"
+  },
+  {
+   "fieldname": "pickup_contact",
+   "fieldtype": "Data",
+   "label": "Pickup Contact"
+  },
+  {
+   "fieldname": "drop_company",
+   "fieldtype": "Link",
+   "label": "Drop Company",
+   "options": "Transport Company"
+  },
+  {
+   "fieldname": "drop_contact",
+   "fieldtype": "Data",
+   "label": "Drop Contact"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Vehicle",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Employee",
+   "read_only": 1
+  },
+  {
+   "fieldname": "driver_name",
+   "fieldtype": "Data",
+   "label": "Driver Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "helpers",
+   "fieldtype": "Small Text",
+   "label": "Helpers",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trip",
+   "fieldtype": "Link",
+   "label": "Trip",
+   "options": "Transport Trip",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trip_status",
+   "fieldtype": "Data",
+   "label": "Trip Status",
+   "in_list_view": 1,
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "vehicle_type",
+  "pickup",
+  "drop",
+  "cost",
+  "remark",
+  "col1",
+  "pickup_company",
+  "pickup_contact",
+  "drop_company",
+  "drop_contact",
+  "col2",
+  "vehicle",
+  "driver",
+  "driver_name",
+  "helpers",
+  "trip",
+  "trip_status"
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 18:00:00.000000",
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

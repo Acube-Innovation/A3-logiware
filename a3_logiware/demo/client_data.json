@@ -1,0 +1,509 @@
+{
+ "items": [
+  "Sand - Trip",
+  "Subbase - Metric Ton",
+  "Subbase - Trip",
+  "Aggregate - 3/4 - MT",
+  "Aggregate - 3/8 - MT",
+  "Aggregate - 3/8 - Trip",
+  "Aggregate - 3/4 - Trip",
+  "Stone - Trip",
+  "Stone - MT",
+  "Soil - Trip",
+  "Sand - Metric Ton"
+ ],
+ "suppliers": [
+  {
+   "name": "Al-Rawafid Co. (Ubaidullah) Sand Loading",
+   "site": "Al-Rawafid - Site"
+  },
+  {
+   "name": "Al-Hanof Musleh Al-Otaibi (Sand Loading)",
+   "site": "Al-otaibi - Site"
+  },
+  {
+   "name": "Hamid Salman (ABU HANI) Sand Loading",
+   "site": "Abu Hani Site"
+  },
+  {
+   "name": "Fawaz Faiz (Sand Loading)",
+   "site": "Fawaz Faiz Site"
+  },
+  {
+   "name": "Abu Sultan (SAND LOADING)",
+   "site": "Abu Sultan Site"
+  },
+  {
+   "name": "Awad Wasal (Sand Loading)",
+   "site": "Wasal Site"
+  },
+  {
+   "name": "Saud Awad Al Nafai (Sand Loading)",
+   "site": "Saud Awad site"
+  },
+  {
+   "name": "Falcom - شركة الرواف للمقاولات شركة شخص واحد",
+   "site": "Falcom Site"
+  },
+  {
+   "name": "TOOD ALJAZEERAH - شركة تطوير مشاريع الطرق للمقاولات العامة",
+   "site": "Tood Site"
+  }
+ ],
+ "customers": [
+  {
+   "name": "Al-Kifah Co. (Falasteen Br.)",
+   "site": "Al Kifa Falasteen Site"
+  },
+  {
+   "name": "Conmix for Ready Mix Concrete Co.(Hamdania)",
+   "site": "Conmix hamdania Site"
+  },
+  {
+   "name": "Conmix for Ready Mix Concrete Co.(Khumra)",
+   "site": "Conmix Khumra Site"
+  },
+  {
+   "name": "Premco ReadyMix ( JCD ) - Agg",
+   "site": "Premco JCD Agg Site"
+  },
+  {
+   "name": "Premco ReadyMix (JCD ) - Sand",
+   "site": "Premco JCD Sand Site"
+  },
+  {
+   "name": "Premco ReadyMix (Tower )-Agg",
+   "site": "Premco Tower Agg Site"
+  },
+  {
+   "name": "Premco ReadyMix (Tower)-Sand",
+   "site": "Premco Tower Sand Site"
+  },
+  {
+   "name": "Unibeton ReadyMix Co. (Berimaan Loading)",
+   "site": "Unibeton Bremaan Site"
+  },
+  {
+   "name": "Unibeton ReadyMix Co. (Dabhan)",
+   "site": "Unibeton Dabhan Site"
+  },
+  {
+   "name": "Unibeton Readymix Co. (Hamdania)",
+   "site": "Unibeton Hamdania Site"
+  }
+ ],
+ "fleet": [
+  {
+   "plate": "9038 UTA و ط ا",
+   "driver": "MUHAMMAD SALEEM DOST MUHAMMAD"
+  },
+  {
+   "plate": "4772 ZTB م ط ب",
+   "driver": "MUNIR AHMAD NAZAR MUHAMMAD"
+  },
+  {
+   "plate": "3524 ATA ا ط ا",
+   "driver": "MUHAMMAD AKRAM MUHAMMAD ASLAM"
+  },
+  {
+   "plate": "6401 UXA و ص ا",
+   "driver": "MUHAMMAD IRFAN MUHAMMAD SULTAN"
+  },
+  {
+   "plate": "6690 XXA ص ص ا",
+   "driver": "AZHAR ABBAS GHULAM ASGHAR"
+  },
+  {
+   "plate": "6608 RXA ر ص ا",
+   "driver": "ZAHEER ABBAS MUHAMMAD HANIF"
+  },
+  {
+   "plate": "6409 UXA و ص ا",
+   "driver": "MUHAMMAD BILAL MUHAMMAD ASHRAF"
+  },
+  {
+   "plate": "3538 ATA ا ط ا",
+   "driver": "FAROOQ HUSSAIN SABIR HUSSAIN"
+  },
+  {
+   "plate": "3521 ATA ا ط ا",
+   "driver": "MUHAMMAD ASHRAF MUHAMMAD RAMZAN"
+  },
+  {
+   "plate": "6409 UXA و ص ا",
+   "driver": "KHURRAM SHAHZAD MUHAMMAD ASLAM"
+  },
+  {
+   "plate": "3528 ATA ا ط ا",
+   "driver": "MULAZIM HUSSAIN FAQIR HUSSAIN"
+  },
+  {
+   "plate": "4478 JTA ح ط ا",
+   "driver": "AMJAD HUSSAIN ABDUL RASHEED"
+  },
+  {
+   "plate": "6404 UXA و ص ا",
+   "driver": "MUHAMMAD NAVEEZ MUHAMMAD ZAMAN"
+  },
+  {
+   "plate": "7203 NTA ن ط ا",
+   "driver": "KHALID MEHMOOD ANWAR"
+  },
+  {
+   "plate": "3550 ATA ا ط ا",
+   "driver": "NAEEM ULLAH JABBAR JABBAR"
+  },
+  {
+   "plate": "3549 ATA ا ط ا",
+   "driver": "NAFEES AHMED ABBASI MUHAMMAD RAIYAT ABBASI"
+  },
+  {
+   "plate": "3525 ATA ا ط ا",
+   "driver": "ASIM MUHAMMAD BOOTA"
+  },
+  {
+   "plate": "3524 ATA ا ط ا",
+   "driver": "KAMRAN ZAFAR ZAFAR IQBAL"
+  },
+  {
+   "plate": "4482 JTA ح ط ا",
+   "driver": "MUHAMMAD WARET MUHAMMAD SAFDAR"
+  },
+  {
+   "plate": "3523 ATA ا ط ا",
+   "driver": "AZHAR QAYYUM ABDUL QAYYUM"
+  },
+  {
+   "plate": "1673 BEA ب ع ا",
+   "driver": "FAROOQ LAL MAT KHAN"
+  },
+  {
+   "plate": "8153 LXA ل ص ا",
+   "driver": "REHMAT ULLAH SHARIF"
+  },
+  {
+   "plate": "7450 SXA س ص ا",
+   "driver": "SOHAIL ANJAM MUHAMMAD HANIF"
+  },
+  {
+   "plate": "3539 ATA ا ط ا",
+   "driver": "ABDUL HANAS MEERASAIVU"
+  },
+  {
+   "plate": "3503 ATA ا ط ا",
+   "driver": "ALI MUSA AHMED MUDAWI"
+  },
+  {
+   "plate": "4312 BEB ب ع ب",
+   "driver": "FALAK SHER MUHAMMAD NAWAZ"
+  },
+  {
+   "plate": "3543 ATA ا ط ا",
+   "driver": "ABDUL JABBAR FAZAL KARIM"
+  },
+  {
+   "plate": "7448 SXA س ص ا",
+   "driver": "BABAR ALI MUHAMMAD ASLAM"
+  },
+  {
+   "plate": "6371 TTA ط ط ا",
+   "driver": "SADIQ ULLAH BAHADAR SADIQ ULLAH KHAN"
+  },
+  {
+   "plate": "4483 JTA ح ط ا",
+   "driver": "WAQAS AKRAM MUHAMMAD AKRAM"
+  },
+  {
+   "plate": "6373 TTA ط ط ا",
+   "driver": "MUHAMMAD MATLOOB"
+  },
+  {
+   "plate": "4476 JTA ح ط ا",
+   "driver": "HAMZA KHAN MUKARAM SHAH"
+  },
+  {
+   "plate": "4918 JTA ح ط ا",
+   "driver": "TAYYAB ULLAH ZARGHUN SHAH"
+  },
+  {
+   "plate": "1673 BEA ب ع ا",
+   "driver": "ASIF KHAN IBRAHIM"
+  },
+  {
+   "plate": "3521 ATA ا ط ا",
+   "driver": "SHAHID MAJEED MUHAMMAD YOUNAS"
+  },
+  {
+   "plate": "4778 ZTB م ط ب",
+   "driver": "MUHAMMAD SAJID SARFARAZ KHAN"
+  },
+  {
+   "plate": "7205 NTA ن ط ا",
+   "driver": "MUHAMMAD ARIF ZABIT KHAN"
+  },
+  {
+   "plate": "7856 BTA ب ط ا",
+   "driver": "ASHRAF ALI MUHAMMAD SALEEM"
+  },
+  {
+   "plate": "6405 UXA و ص ا",
+   "driver": "MUHAMMAD JUNAID BISMAL KHAN"
+  },
+  {
+   "plate": "3544 ATA ا ط ا",
+   "driver": "ZAHOOR IQBAL SABBER HUSSAIN"
+  },
+  {
+   "plate": "6707 XXA ص ص ا",
+   "driver": "LUQMAN KHAN ZANGI MAR KHAN"
+  },
+  {
+   "plate": "8152 LXA ل ص ا",
+   "driver": "AZEEM KHAN GUL MUHAMMAD"
+  },
+  {
+   "plate": "6372 TTA ط ط ا",
+   "driver": "MAZEED ULLAH HAYAT ULLAH"
+  },
+  {
+   "plate": "9685 USA و س ا",
+   "driver": "KHIZAR HAYAT ALLAH DITTA"
+  },
+  {
+   "plate": "6709 LXA ل ص ا",
+   "driver": "MOHD SHAHZAD"
+  },
+  {
+   "plate": "7449 JTRA ط ر ا",
+   "driver": "JAVED IQBAL"
+  },
+  {
+   "plate": "3890 DEA د ع ا",
+   "driver": "WAHID NOOR MUHAMMAD AKRAM"
+  },
+  {
+   "plate": "3546 ATA ا ط ا",
+   "driver": "WAJID REHMAN GUL SAID"
+  },
+  {
+   "plate": "6403 UXA و ص ا",
+   "driver": "JASHANPREET SINGH DAVINDER SINGH"
+  },
+  {
+   "plate": "3526 ATA ا ط ا",
+   "driver": "MUHAMMAD AHSAN SUBHANI MUHAMMAD IQBAL"
+  },
+  {
+   "plate": "5120 KDA ك د ا",
+   "driver": "ADEEL SHABBIR HUSSAIN"
+  },
+  {
+   "plate": "8167 LXA ل ص ا",
+   "driver": "FAYYAZ AHMED MUSHTAQ AHMED"
+  },
+  {
+   "plate": "3522 ATA ا ط ا",
+   "driver": "ZEESHAN ALI MUHAMMAD SAFDAR"
+  },
+  {
+   "plate": "4775 ZTB م ط ب",
+   "driver": "ALLAH JAN FAIZ FAIZ ULLAH"
+  },
+  {
+   "plate": "4481 JTA ح ط ا",
+   "driver": "UZAIR KHAN GHULAM HAIDER"
+  },
+  {
+   "plate": "7204 NTA ن ط ا",
+   "driver": "NASAR IQBAL MUHAMMAD SHAFI"
+  },
+  {
+   "plate": "4917 JTA ح ط ا",
+   "driver": "ROZI KHAN FAQIR KHAN"
+  },
+  {
+   "plate": "6708 SXA س ص ا",
+   "driver": "MOHAMMAD SHAMSAD SHAIKH YUNUSH"
+  },
+  {
+   "plate": "4475 JTA ح ط ا",
+   "driver": "LAVPREET SINGH JOGINDER SINGH"
+  },
+  {
+   "plate": "3527 GJA ق ح ا",
+   "driver": "ATEEQ KHAN JAHANGIR KHAN"
+  },
+  {
+   "plate": "3548 ATA ا ط ا",
+   "driver": "ALI RAZA MUHAMMAD ASLAM"
+  },
+  {
+   "plate": "2998 NRA ن ر ا",
+   "driver": "MUHAMMAD WAJID NOOR HUSSAIN"
+  },
+  {
+   "plate": "1672 BEA ب ع ا",
+   "driver": "AAMAR ABBAS QAMAR ABBAS"
+  },
+  {
+   "plate": "8154 LXA ل ص ا",
+   "driver": "ZARIF KHAN SHAH MAMROZ KHAN"
+  },
+  {
+   "plate": "7456 VRA ى ر ا",
+   "driver": "HAMEED ULLAH SALEEM ZADA"
+  },
+  {
+   "plate": "4917 JTA ح ط ا",
+   "driver": "LAIQ MUHAMMAD HAKEEM KHAN"
+  },
+  {
+   "plate": "3545 ATA ا ط ا",
+   "driver": "MUHAMMAD ASHRAF BAZ KHAN"
+  },
+  {
+   "plate": "9678 USA و س ا",
+   "driver": "SAMAD ULLAH ZAHID UR REHMAN"
+  },
+  {
+   "plate": "4480 JTA ح ط ا",
+   "driver": "MUHAMMAD KHATIB MUHAMMAD HANIF"
+  },
+  {
+   "plate": "6974 ZTA م ط ا",
+   "driver": "AHMED ALI NAZIR AHMED"
+  },
+  {
+   "plate": "7211 NTA ن ط ا",
+   "driver": "AZHAR IQBAL FAZAL AHMED"
+  },
+  {
+   "plate": "7201 NTA ن ط ا",
+   "driver": "MAJID RESHAM RESHAM KHAN"
+  },
+  {
+   "plate": "9257 NTA ن ط ا",
+   "driver": "QAISAR KHALID KHALID MAHMOOD"
+  },
+  {
+   "plate": "7258 NTA ن ط ا",
+   "driver": "NASIR MAHMOOD NAZAR MUHAMMAD"
+  },
+  {
+   "plate": "7210 NTA ن ط ا",
+   "driver": "MUDASSAR IQBAL MAZHAR IQBAL"
+  },
+  {
+   "plate": "7209 NTA ن ط ا",
+   "driver": "WAQAR AHMED GHAZANFAR ALI"
+  },
+  {
+   "plate": "7253 NTA ن ط ا",
+   "driver": "SHAMAZ MUHAMMAD ZAMAN"
+  },
+  {
+   "plate": "9036 UTA و ط ا",
+   "driver": "WAQAS AHMED MUHMMAD HANIF"
+  },
+  {
+   "plate": "9034 UTA و ط ا",
+   "driver": "ASIF ALI HADAYAT ALI"
+  },
+  {
+   "plate": "9035 UTA و ط ا",
+   "driver": "MUHAMMAD IMRAN MUHAMMAD YASIN"
+  },
+  {
+   "plate": "7252 NTA ن ط ا",
+   "driver": "SHAKEEL AKRAM MUHAMMAD AKRAM"
+  },
+  {
+   "plate": "7207 NTA ن ط ا",
+   "driver": "SHAHADAT KHAN MUHAMMAD TUFAIL"
+  },
+  {
+   "plate": "4496 JTA ح ط ا",
+   "driver": "RAFSHAN SANAS SANA ASS"
+  },
+  {
+   "plate": "1679 BEA ب ع ا",
+   "driver": "PRAMOD MULAKKAL BALAN"
+  },
+  {
+   "plate": "7202 NTA ن ط ا",
+   "driver": "FAIZAN AHMAD ALI QADAR"
+  },
+  {
+   "plate": "1672 BEA ب ع ا",
+   "driver": "THOWFEEK MOHAMED HUSSAIN"
+  },
+  {
+   "plate": "4495 JTA ح ط ا",
+   "driver": "MOHAMED FASLAN MUKKARRAM"
+  },
+  {
+   "plate": "7206 NTA ن ط ا",
+   "driver": "MUHAMMAD ALI WAZIRZADA"
+  },
+  {
+   "plate": "1685 BEA ب ع ا",
+   "driver": "WALI KHAN GUL JAMIR"
+  },
+  {
+   "plate": "7251 NTA ن ط ا",
+   "driver": "ALI RAZA SAFDAR IQBAL"
+  },
+  {
+   "plate": "1674 BEA ب ع ا",
+   "driver": "MUHAMMAD ZUBAIR MUHAMMAD SIDDIQUE"
+  },
+  {
+   "plate": "9039 NTA ن ط ا",
+   "driver": "HASBUN ULLAH NEK MURAD"
+  },
+  {
+   "plate": "3540 ATA ا ط ا",
+   "driver": "NAZIR ULLAH MIR GUL"
+  },
+  {
+   "plate": "7256 NTA ن ط ا",
+   "driver": "RASHID GUL PIAO GUL"
+  },
+  {
+   "plate": "7446 SXA س ص ا",
+   "driver": "NAWAB ZADA GUL BAT KHAN"
+  },
+  {
+   "plate": "6715 LXA ل ص ا",
+   "driver": "BABAR ZAMAN MUHAMMAD ZAMAN"
+  },
+  {
+   "plate": "7255 NTA ن ط ا",
+   "driver": "KHURRAM SHAHZAD ABDULLAH"
+  },
+  {
+   "plate": "6969 ZTA م ط ا",
+   "driver": "MOHAMMED SHAH NAWAZ KHAN"
+  },
+  {
+   "plate": "6915 ZTA م ط ا",
+   "driver": "MOHD RIHAN KALUA"
+  },
+  {
+   "plate": "6975 ZTA م ط ا",
+   "driver": "SHERAZ AHMED"
+  },
+  {
+   "plate": "6968 ZTA م ط ا",
+   "driver": "RAMZI ABDO MOHAMMAD AHMED ALMARI"
+  },
+  {
+   "plate": "6974 ZTB م ط ب",
+   "driver": "ZEESHAN ALI JAKIR ALI"
+  },
+  {
+   "plate": "8151 LXA ل ص ا",
+   "driver": "MUHAMMAD SHABBIR ABDUL REHMAN"
+  }
+ ]
+}
