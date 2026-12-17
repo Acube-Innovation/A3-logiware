@@ -1,0 +1,183 @@
+{
+ "doctype": "DocType",
+ "name": "Supply Contract",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "job_no",
+   "fieldtype": "Data",
+   "label": "Job No"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Active\nClosed",
+   "default": "Active",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "billing_basis",
+   "fieldtype": "Select",
+   "label": "Billing Basis",
+   "options": "Per Trip\nPer MT",
+   "default": "Per MT",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "label": "Rate",
+   "reqd": 1,
+   "description": "Per trip or per metric ton delivered"
+  },
+  {
+   "fieldname": "sec_route",
+   "fieldtype": "Section Break",
+   "label": "Route"
+  },
+  {
+   "fieldname": "pickup_site",
+   "fieldtype": "Link",
+   "label": "Pickup Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "supplier",
+   "fieldtype": "Link",
+   "label": "Supplier",
+   "options": "Supplier"
+  },
+  {
+   "fieldname": "pickup_item",
+   "fieldtype": "Link",
+   "label": "Pickup Item",
+   "options": "Item"
+  },
+  {
+   "fieldname": "buy_rate",
+   "fieldtype": "Currency",
+   "label": "Buy Rate"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "delivery_site",
+   "fieldtype": "Link",
+   "label": "Delivery Site",
+   "options": "Location",
+   "reqd": 1
+  },
+  {
+   "fieldname": "delivery_item",
+   "fieldtype": "Link",
+   "label": "Delivery Item",
+   "options": "Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (KM)"
+  },
+  {
+   "fieldname": "sec_periods",
+   "fieldtype": "Section Break",
+   "label": "Billed Periods"
+  },
+  {
+   "fieldname": "periods",
+   "fieldtype": "Table",
+   "label": "Periods",
+   "options": "Supply Contract Period",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "customer",
+  "job_no",
+  "status",
+  "col1",
+  "from_date",
+  "to_date",
+  "billing_basis",
+  "rate",
+  "sec_route",
+  "pickup_site",
+  "supplier",
+  "pickup_item",
+  "buy_rate",
+  "col2",
+  "delivery_site",
+  "delivery_item",
+  "distance_km",
+  "sec_periods",
+  "periods"
+ ],
+ "permissions": [
+  {
+   "role": "Material Supply Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Material Supply User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 12:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 12:00:00.000000",
+ "track_changes": 1,
+ "autoname": "SC-.YYYY.-.###",
+ "title_field": "customer",
+ "show_title_field_in_link": 0
+}

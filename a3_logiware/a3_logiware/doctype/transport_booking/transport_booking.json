@@ -1,0 +1,297 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Booking",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "options": "TB-.YYYY.-.#####",
+   "default": "TB-.YYYY.-.#####",
+   "hidden": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "fetch_from": "customer.customer_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "job_owner",
+   "fieldtype": "Link",
+   "label": "Job Owner",
+   "options": "Contact",
+   "description": "Customer-side person responsible for the job"
+  },
+  {
+   "fieldname": "job_owner_name",
+   "fieldtype": "Data",
+   "label": "Job Owner Name",
+   "fetch_from": "job_owner.full_name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "job_number",
+   "fieldtype": "Data",
+   "label": "Job Number"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "booking_date",
+   "fieldtype": "Date",
+   "label": "Booking Date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "valid_upto",
+   "fieldtype": "Date",
+   "label": "Valid Upto"
+  },
+  {
+   "fieldname": "booking_channel",
+   "fieldtype": "Select",
+   "label": "Booking Channel",
+   "options": "\nCall\nMobile App\nEmail\nWalk-in",
+   "default": "Call"
+  },
+  {
+   "fieldname": "booking_type",
+   "fieldtype": "Select",
+   "label": "Booking Type",
+   "options": "New Booking\nPredefined Route\nProject Booking",
+   "default": "New Booking",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "supply_route",
+   "fieldtype": "Link",
+   "label": "Predefined Route",
+   "options": "Supply Route",
+   "depends_on": "eval:doc.booking_type=='Predefined Route'"
+  },
+  {
+   "fieldname": "supply_contract",
+   "fieldtype": "Link",
+   "label": "Project Contract",
+   "options": "Supply Contract",
+   "depends_on": "eval:doc.booking_type=='Project Booking'"
+  },
+  {
+   "fieldname": "material_request",
+   "fieldtype": "Link",
+   "label": "Material Request",
+   "options": "Customer Material Request"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "New\nVehicle Assigned\nIn-Transit\nDelivered\nInvoiced\nCancelled",
+   "default": "New",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_cargo",
+   "fieldtype": "Section Break",
+   "label": "Cargo"
+  },
+  {
+   "fieldname": "cargo",
+   "fieldtype": "Table",
+   "label": "Cargo",
+   "options": "Transport Booking Cargo"
+  },
+  {
+   "fieldname": "sec_vehicles",
+   "fieldtype": "Section Break",
+   "label": "Vehicles and Routes"
+  },
+  {
+   "fieldname": "vehicles",
+   "fieldtype": "Table",
+   "label": "Vehicles",
+   "options": "Transport Booking Vehicle"
+  },
+  {
+   "fieldname": "sec_services",
+   "fieldtype": "Section Break",
+   "label": "Additional Services"
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Table",
+   "label": "Services",
+   "options": "Transport Booking Service"
+  },
+  {
+   "fieldname": "sec_bill",
+   "fieldtype": "Section Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "col2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Net Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_total",
+   "fieldtype": "Currency",
+   "label": "Tax Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "label": "Grand Total",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "naming_series",
+  "company",
+  "customer",
+  "customer_name",
+  "job_owner",
+  "job_owner_name",
+  "job_number",
+  "col1",
+  "booking_date",
+  "valid_upto",
+  "booking_channel",
+  "booking_type",
+  "supply_route",
+  "supply_contract",
+  "material_request",
+  "status",
+  "sec_cargo",
+  "cargo",
+  "sec_vehicles",
+  "vehicles",
+  "sec_services",
+  "services",
+  "sec_bill",
+  "cost_center",
+  "project",
+  "remarks",
+  "col2",
+  "net_total",
+  "tax_total",
+  "grand_total",
+  "sales_order",
+  "sales_invoice"
+ ],
+ "permissions": [
+  {
+   "role": "Material Supply Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Material Supply User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 22:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 18:00:00.000000",
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "title_field": "customer_name",
+ "search_fields": "customer_name,job_number"
+}

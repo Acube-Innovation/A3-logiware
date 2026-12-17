@@ -1,0 +1,114 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Tariff",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "tariff_name",
+   "fieldtype": "Data",
+   "label": "Tariff Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_standard",
+   "fieldtype": "Check",
+   "label": "Standard Tariff",
+   "in_list_view": 1,
+   "description": "Used for customers without their own tariff. Only one can be standard."
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "depends_on": "eval:!doc.is_standard"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "fieldname": "sec_lanes",
+   "fieldtype": "Section Break",
+   "label": "Lanes"
+  },
+  {
+   "fieldname": "lanes",
+   "fieldtype": "Table",
+   "label": "Lanes",
+   "options": "Transport Tariff Lane"
+  },
+  {
+   "fieldname": "sec_services",
+   "fieldtype": "Section Break",
+   "label": "Additional Services"
+  },
+  {
+   "fieldname": "services",
+   "fieldtype": "Table",
+   "label": "Services",
+   "options": "Transport Tariff Service"
+  }
+ ],
+ "field_order": [
+  "tariff_name",
+  "is_standard",
+  "customer",
+  "disabled",
+  "sec_lanes",
+  "lanes",
+  "sec_services",
+  "services"
+ ],
+ "permissions": [
+  {
+   "role": "Material Supply Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "Material Supply User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 18:00:00.000000",
+ "track_changes": 1,
+ "autoname": "field:tariff_name"
+}

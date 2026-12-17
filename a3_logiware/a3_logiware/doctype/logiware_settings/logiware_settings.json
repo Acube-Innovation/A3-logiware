@@ -1,0 +1,164 @@
+{
+ "doctype": "DocType",
+ "name": "Logiware Settings",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "default_start_yard",
+   "fieldtype": "Link",
+   "label": "Default Start Yard",
+   "options": "Location"
+  },
+  {
+   "fieldname": "count_return_leg",
+   "fieldtype": "Check",
+   "label": "Count Return Leg In Mileage",
+   "default": "0"
+  },
+  {
+   "fieldname": "col1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cost_per_km",
+   "fieldtype": "Currency",
+   "label": "Cost per KM",
+   "default": "0.37"
+  },
+  {
+   "fieldname": "driver_cost_per_trip",
+   "fieldtype": "Currency",
+   "label": "Driver Cost Per Trip",
+   "default": "82.5"
+  },
+  {
+   "fieldname": "vehicle_depreciation_per_trip",
+   "fieldtype": "Currency",
+   "label": "Vehicle Depreciation Per Trip",
+   "default": "13"
+  },
+  {
+   "fieldname": "road_factor",
+   "fieldtype": "Float",
+   "label": "Road Factor",
+   "description": "Straight-line distance x this factor, when a route has no stored distance",
+   "default": "1.3"
+  },
+  {
+   "fieldname": "sec_transport",
+   "fieldtype": "Section Break",
+   "label": "Transport"
+  },
+  {
+   "fieldname": "transport_item",
+   "fieldtype": "Link",
+   "label": "Transport Charge Item",
+   "options": "Item",
+   "description": "Item billed for each vehicle line"
+  },
+  {
+   "fieldname": "service_item_group",
+   "fieldtype": "Link",
+   "label": "Additional Services Item Group",
+   "options": "Item Group"
+  },
+  {
+   "fieldname": "cargo_item_group",
+   "fieldtype": "Link",
+   "label": "Cargo Item Group",
+   "options": "Item Group",
+   "description": "Leave empty to allow any stock item as cargo"
+  },
+  {
+   "fieldname": "col_t",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assignment_buffer_hours",
+   "fieldtype": "Float",
+   "label": "Vehicle Search Buffer (hours)",
+   "default": "2",
+   "description": "A vehicle due at the pickup within this many hours is ranked first"
+  },
+  {
+   "fieldname": "map_latitude",
+   "fieldtype": "Float",
+   "label": "Map Centre Latitude",
+   "default": "21.4858",
+   "precision": "6"
+  },
+  {
+   "fieldname": "map_longitude",
+   "fieldtype": "Float",
+   "label": "Map Centre Longitude",
+   "default": "39.1925",
+   "precision": "6"
+  }
+ ],
+ "field_order": [
+  "company",
+  "default_start_yard",
+  "count_return_leg",
+  "col1",
+  "cost_per_km",
+  "driver_cost_per_trip",
+  "vehicle_depreciation_per_trip",
+  "road_factor",
+  "sec_transport",
+  "transport_item",
+  "service_item_group",
+  "cargo_item_group",
+  "col_t",
+  "assignment_buffer_hours",
+  "map_latitude",
+  "map_longitude"
+ ],
+ "permissions": [
+  {
+   "role": "Material Supply Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "Material Supply User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 12:00:00.000000",
+ "track_changes": 1,
+ "issingle": 1
+}

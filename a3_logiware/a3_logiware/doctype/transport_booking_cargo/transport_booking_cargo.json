@@ -1,0 +1,82 @@
+{
+ "doctype": "DocType",
+ "name": "Transport Booking Cargo",
+ "module": "A3 Logiware",
+ "custom": 0,
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "packaging",
+   "fieldtype": "Link",
+   "label": "Packaging",
+   "options": "Cargo Packaging",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "count",
+   "fieldtype": "Int",
+   "label": "Count",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "weight_kg",
+   "fieldtype": "Float",
+   "label": "Weight (kg)",
+   "in_list_view": 1,
+   "description": "Weight of the whole line"
+  },
+  {
+   "fieldname": "length_cm",
+   "fieldtype": "Float",
+   "label": "Length (cm)"
+  },
+  {
+   "fieldname": "width_cm",
+   "fieldtype": "Float",
+   "label": "Width (cm)"
+  },
+  {
+   "fieldname": "height_cm",
+   "fieldtype": "Float",
+   "label": "Height (cm)"
+  },
+  {
+   "fieldname": "volume_cbm",
+   "fieldtype": "Float",
+   "label": "Volume (CBM)",
+   "in_list_view": 1,
+   "precision": "3",
+   "read_only": 1
+  }
+ ],
+ "field_order": [
+  "item",
+  "packaging",
+  "count",
+  "weight_kg",
+  "length_cm",
+  "width_cm",
+  "height_cm",
+  "volume_cbm"
+ ],
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "modified": "2026-12-16 18:00:00.000000",
+ "owner": "Administrator",
+ "modified_by": "Administrator",
+ "creation": "2026-12-16 18:00:00.000000",
+ "track_changes": 0,
+ "istable": 1,
+ "editable_grid": 1
+}

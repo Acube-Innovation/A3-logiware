@@ -1,60 +1,37 @@
-# a3-logistics.ai — A3 Logiware marketing site
+### A3 Logiware
 
-Marketing website for **A3 Logiware**, the logistics ERP platform by
-[Acube Innovation Pvt Ltd](https://acubeinnovations.com), built on ERPNext.
+Material supply and logistics for construction trucking
 
-Fully **static** Next.js 14 site — no database, no API routes, no admin.
-The contact and demo forms open a pre-filled email (`info@acube.co`) or a
-WhatsApp chat; nothing is stored server-side.
+### Installation
 
-## Develop
+You can install this app using the [bench](https://github.com/frappe/bench) CLI:
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
+cd $PATH_TO_YOUR_BENCH
+bench get-app $URL_OF_THIS_REPO --branch develop
+bench install-app a3_logiware
 ```
 
-## Build & deploy
+### Contributing
+
+This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
 
 ```bash
-npm run build      # emits the static site into ./out
+cd apps/a3_logiware
+pre-commit install
 ```
 
-Deploy `out/` to any static host, or serve with nginx:
+Pre-commit is configured to use the following tools for checking and formatting your code:
 
-```nginx
-root /var/www/a3-logistics/out;
-location / { try_files $uri $uri/ =404; }
-```
+- ruff
+- eslint
+- prettier
+- pyupgrade
 
-> `next/font` downloads Plus Jakarta Sans at build time — the build machine
-> needs internet access.
+### License
 
-## Editing content
+mit
 
-All marketing copy lives in **`lib/content.ts`** — site info, nav, hero,
-features (12 detail pages), services (5 pages), portals, ERPNext modules,
-integrations, pricing packages, engagement models, mobile apps (3 pages) and
-footer links. Components are dumb renderers; edit the data, not the JSX.
+### Website
 
-- WhatsApp number: `site.whatsapp` in `lib/content.ts`
-- Legal copy: inline in `app/legal/[slug]/page.tsx`
-
-## Swapping in real photography
-
-The site ships with brand-gradient SVG placeholders in `public/images/`.
-To use real photos, drop JPGs over these slots and update the paths in
-`lib/content.ts` (hero images, `segments[].image`) and
-`components/HeroSlider.tsx`:
-
-| Slot | Suggested subject |
-|---|---|
-| `hero-1` | container yard / port cranes |
-| `hero-2` | highway fleet at dusk |
-| `hero-3` | warehouse interior |
-| `hero-4` | air cargo loading |
-| `seg-road-freight` | truck on highway |
-| `seg-warehousing` | racking / forklift |
-| `seg-packing-relocation` | packing crew / crates |
-| `seg-air-sea-shipping` | container ship |
-| `seg-customs-3pl` | port gate / documents |
+The a3-logistics.ai marketing site (Next.js) lives in `www/`: `cd www && npm install && npm run dev`.
