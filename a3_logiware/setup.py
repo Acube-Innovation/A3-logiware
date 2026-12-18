@@ -2,6 +2,7 @@
 
 import frappe
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.custom.doctype.property_setter.property_setter import make_property_setter
 
 MANAGER = "Material Supply Manager"
 ROLES = ["Material Supply User", MANAGER]
@@ -47,6 +48,8 @@ def after_install():
 
 def after_migrate():
 	create_custom_fields(CUSTOM_FIELDS, update=True)
+	for f in ("latitude", "longitude"):  # the site-wide 3 decimals would round a typed GPS position by up to 50 m
+		make_property_setter("Location", f, "precision", "6", "Select", validate_fields_for_doctype=False)
 	for role in ROLES:
 		if not frappe.db.exists("Role", role):
 			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(ignore_permissions=True)

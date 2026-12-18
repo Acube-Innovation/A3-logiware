@@ -43,6 +43,10 @@ class TestGoLive(FrappeTestCase):
 		self.assertEqual((frappe.db.count("Transport Vehicle Type"), frappe.db.count("Cargo Packaging")), (len(VEHICLE_TYPES), len(PACKAGING)))
 		self.assertEqual((api.tax_rate(COMPANY), frappe.db.count(VAT)), (15, 1))
 
+	def test_gps_keeps_six_decimals(self):
+		for f in ("latitude", "longitude"):
+			self.assertEqual(frappe.get_meta("Location").get_field(f).precision, "6")
+
 	def test_own_settings_are_kept(self):
 		frappe.db.set_single_value("Logiware Settings", {"cargo_item_group": None, "service_item_group": "Services", "cost_per_km": 0})
 		setup_defaults()
