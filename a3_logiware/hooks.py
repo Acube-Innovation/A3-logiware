@@ -289,6 +289,7 @@ website_context = {
 
 after_install = "a3_logiware.setup.after_install"
 after_migrate = "a3_logiware.setup.after_migrate"
+setup_wizard_complete = "a3_logiware.setup.go_live"
 
 scheduler_events = {
 	"daily": ["a3_logiware.a3_logiware.doctype.supply_contract.supply_contract.month_end_rollover"],
