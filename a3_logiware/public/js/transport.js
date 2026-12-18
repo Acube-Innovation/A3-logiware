@@ -838,7 +838,7 @@ const BookOnMap = {
 		</div></div>
 		<div class="card"><div ref="mapEl" class="map tall"></div></div>
 		<div class="modal-bg" v-if="dlg.open" @click.self="dlg.open = false"><div class="card modal" role="dialog" aria-modal="true" aria-label="New place"><h3><Icon class="hi" name="map" style="--c:var(--blue)"/>New place</h3><div class="body grid">
-			<div class="sub">GPS {{ dlg.lat }}, {{ dlg.lng }}{{ f.customer ? ' · saved as a site of ' + f.customer : '' }}</div>
+			<div class="sub">GPS {{ dlg.lat.toFixed(6) }}, {{ dlg.lng.toFixed(6) }}{{ f.customer ? ' · saved as a site of ' + f.customer : '' }}</div>
 			<label class="f"><span>Place name *</span><input v-model="dlg.name" autofocus placeholder="e.g. Customer warehouse, Gate 3"></label>
 			<div class="row"><span class="spacer"></span><button class="btn" @click="dlg.open = false">Close</button><button class="btn pri" :disabled="state.busy || !dlg.name" @click="savePlace">Save and use as {{ f.mode }}</button></div>
 		</div></div></div>
@@ -1063,8 +1063,8 @@ const VehicleStatus = {
 			<div><span>Driver phone</span><b><a v-if="sel.driver_phone" :href="'tel:' + sel.driver_phone">{{ sel.driver_phone }}</a><template v-else>—</template></b></div>
 			<div style="grid-column: 1 / -1"><span>Current job</span><b v-if="sel.job"><a :href="sel.job.kind === 'Transport' ? '#/bookings/' + sel.job.booking : '#/orders/' + sel.job.name">{{ sel.job.kind }} {{ sel.job.name }}</a> · {{ sel.job.status }} → {{ sel.job.to }}</b><b v-else>None</b></div>
 			<div style="grid-column: 1 / -1"><span>Last known place</span><b>{{ sel.last_place || 'No trips yet' }}</b><small v-if="sel.position_on">{{ fmtDT(sel.position_on) }}</small></div>
-			<div><span>Latitude</span><b>{{ sel.lat ? num(sel.lat, 5) : 'No fix' }}</b></div>
-			<div><span>Longitude</span><b>{{ sel.lng ? num(sel.lng, 5) : 'No fix' }}</b></div>
+			<div><span>Latitude</span><b>{{ sel.lat ? sel.lat.toFixed(6) : 'No fix' }}</b></div>
+			<div><span>Longitude</span><b>{{ sel.lng ? sel.lng.toFixed(6) : 'No fix' }}</b></div>
 			<div><span>Trips, 7 days</span><b>{{ sel.trips_7d }}</b></div>
 			<div><span>Transport, 7 days</span><b>{{ money(sel.transport_7d) }}</b></div>
 			<div><span>Supply profit, 7 days</span><b>{{ money(sel.profit_7d) }}</b></div>

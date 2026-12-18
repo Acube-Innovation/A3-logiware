@@ -18,12 +18,6 @@
    "options": "Location"
   },
   {
-   "fieldname": "count_return_leg",
-   "fieldtype": "Check",
-   "label": "Count Return Leg In Mileage",
-   "default": "0"
-  },
-  {
    "fieldname": "col1",
    "fieldtype": "Column Break"
   },
@@ -106,7 +100,6 @@
  "field_order": [
   "company",
   "default_start_yard",
-  "count_return_leg",
   "col1",
   "cost_per_km",
   "driver_cost_per_trip",
@@ -155,7 +148,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "modified": "2026-12-16 18:00:00.000000",
+ "modified": "2026-12-18 14:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "creation": "2026-12-16 12:00:00.000000",

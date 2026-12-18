@@ -3,6 +3,7 @@ import frappe
 from frappe.tests.utils import FrappeTestCase
 from frappe.utils import flt, get_first_day, get_last_day, nowdate
 
+from a3_logiware.a3_logiware.doctype.material_supply_order.material_supply_order import preview, road_km
 from a3_logiware.demo.install_demo import DUMP, EX, KHUMRA, masters, new_order, progress
 from a3_logiware.setup import COMPANY, setup_company
 
@@ -91,8 +92,31 @@ class TestLogiware(FrappeTestCase):
 		other_site = frappe.db.get_value("Location", {"party_type": "Supplier", "party": ["!=", EX["supplier"]]})
 		self.assertRaises(frappe.ValidationError, self.sheet_order, pickup_site=other_site)
 		self.assertRaises(frappe.ValidationError, self.sheet_order, delivery_qty=0)
-		self.assertRaises(frappe.ValidationError, self.sheet_order, start_yard=DUMP)
+		self.assertRaises(frappe.ValidationError, self.sheet_order, start_yard="Wasal Site")  # a supplier's site
+		self.assertRaises(frappe.ValidationError, self.sheet_order, return_yard=DUMP)
 
 	def test_gps_distance_when_no_route(self):
 		d = self.sheet_order(distance_km=0)
 		self.assertGreater(d.distance_km, 0)
+
+	def test_start_anywhere_and_return_only_when_picked(self):
+		for start in (KHUMRA, DUMP, "Conmix Khumra Site"):
+			d = self.sheet_order(distance_km=0, start_yard=start)
+			self.assertFalse(d.return_yard)
+			self.assertEqual(d.distance_km, road_km([start, "Wasal Site", "Al Kifa Falasteen Site"]))
+		back = self.sheet_order(distance_km=0, return_yard=KHUMRA)
+		self.assertEqual(back.distance_km, road_km([KHUMRA, "Wasal Site", "Al Kifa Falasteen Site", KHUMRA]))
+		self.assertEqual(back.mileage_cost, flt(back.distance_km * 0.37, 2))
+
+	def test_route_km_with_return_and_other_start(self):
+		route = frappe.get_doc("Supply Route", {"route_name": "Abu Sultan → Conmix Khumra"})
+		order = lambda **kw: new_order(order_date=nowdate(), provision="Predefined Route", supply_route=route.name, pickup_qty=1, delivery_qty=20,
+			vehicle=self.vehicle, driver=self.driver, **kw).distance_km
+		self.assertEqual(order(return_yard=KHUMRA), flt(route.distance_km + road_km([route.delivery_site, KHUMRA]), 1))
+		self.assertEqual(order(start_yard=DUMP), road_km([DUMP, route.pickup_site, route.delivery_site]))
+
+	def test_next_trip_is_offered_the_last_drop(self):
+		d = progress(self.sheet_order(), "submitted")
+		nxt = {"doctype": MSO, "vehicle": self.vehicle, "order_date": nowdate()}
+		self.assertEqual(preview(nxt)["last_drop"]["name"], d.name)
+		self.assertIsNone(preview({**nxt, "order_date": "2020-01-01"})["last_drop"])

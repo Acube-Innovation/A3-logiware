@@ -30,7 +30,7 @@ def boot():
 			"can_invoice": bool({"Material Supply Manager", "Accounts User", "System Manager"} & set(roles))},
 		"company": settings.company,
 		"currency": frappe.db.get_value("Company", settings.company, "default_currency") if settings.company else "SAR",
-		"settings": {k: settings.get(k) for k in ("default_start_yard", "cost_per_km", "driver_cost_per_trip", "vehicle_depreciation_per_trip", "count_return_leg")},
+		"settings": {k: settings.get(k) for k in ("default_start_yard", "cost_per_km", "driver_cost_per_trip", "vehicle_depreciation_per_trip")},
 		"sites": frappe.get_list("Location", fields=["name", "is_company_yard", "is_dumpyard", "party_type", "party", "latitude", "longitude"],
 			filters={"is_group": 0}, limit_page_length=0, order_by="name"),
 		"customers": frappe.get_list("Customer", pluck="name", filters={"disabled": 0}, limit_page_length=0, order_by="name"),
