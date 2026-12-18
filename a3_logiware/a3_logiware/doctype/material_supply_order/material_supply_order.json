@@ -88,10 +88,10 @@
   {
    "fieldname": "start_yard",
    "fieldtype": "Link",
-   "label": "Start Yard",
+   "label": "Start Point",
    "options": "Location",
    "reqd": 1,
-   "description": "Company yard. Used for mileage only"
+   "description": "Company yard, customer site or dumpyard. Used for mileage only"
   },
   {
    "fieldname": "col_s1",
@@ -262,9 +262,9 @@
   {
    "fieldname": "return_yard",
    "fieldtype": "Link",
-   "label": "Return Yard",
+   "label": "Return Point",
    "options": "Location",
-   "reqd": 1
+   "description": "Optional. Counts in the mileage only when picked"
   },
   {
    "fieldname": "trip_status",
@@ -521,7 +521,7 @@
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": [],
- "modified": "2026-12-18 10:00:00.000000",
+ "modified": "2026-12-18 14:00:00.000000",
  "owner": "Administrator",
  "modified_by": "Administrator",
  "creation": "2026-12-16 12:00:00.000000",

@@ -60,7 +60,7 @@ class MaterialSupplyOrder(Document):
 			return
 		if src.supplier and not self.pickup_party:
 			self.pickup_party_type, self.pickup_party = "Supplier", src.supplier
-		for f in ("pickup_site", "delivery_site", "pickup_item", "delivery_item", "buy_rate", "sale_rate", "distance_km"):
+		for f in ("pickup_site", "delivery_site", "pickup_item", "delivery_item", "buy_rate", "sale_rate"):
 			if src.get(f) and not self.get(f):
 				self.set(f, src.get(f))
 
@@ -81,9 +81,11 @@ class MaterialSupplyOrder(Document):
 	def validate_points(self):
 		if flt(self.pickup_qty) <= 0 or flt(self.delivery_qty) <= 0:
 			frappe.throw(_("Pickup and delivery quantities must be greater than 0"))
-		for f in ("start_yard", "return_yard"):
-			if not frappe.db.get_value("Location", self.get(f), "is_company_yard"):
-				frappe.throw(_("{0} must be a company yard").format(self.meta.get_label(f)))
+		start = frappe.db.get_value("Location", self.start_yard, ["party_type", "is_company_yard", "is_dumpyard"], as_dict=True)
+		if not start or (start.party_type == "Supplier" and not (start.is_company_yard or start.is_dumpyard)):
+			frappe.throw(_("Start point must be a company yard, a customer site or a dumpyard"))
+		if self.return_yard and not frappe.db.get_value("Location", self.return_yard, "is_company_yard"):
+			frappe.throw(_("Return point must be a company yard"))
 		if self.delivery_party_type == "Dumpyard":
 			if not frappe.db.get_value("Location", self.delivery_site, "is_dumpyard"):
 				frappe.throw(_("Delivery site {0} is not a dumpyard").format(self.delivery_site))
@@ -254,19 +256,35 @@ def haversine_km(a, b):
 
 
 def compute_distance(doc):
-	"""Start -> pickup -> delivery (-> return yard when the setting is on), in road km."""
-	s = frappe.get_cached_doc("Logiware Settings")
-	sites = [doc.start_yard, doc.pickup_site, doc.delivery_site]
-	if s.count_return_leg:
-		sites.append(doc.return_yard)
+	"""Start -> pickup -> delivery, and -> return point only when one is picked, in road km."""
+	back = [doc.return_yard] if doc.return_yard else []
+	source = {"Predefined Route": ("Supply Route", doc.supply_route), "Project Booking": ("Supply Contract", doc.rate_contract)}.get(doc.provision)
+	fixed = source and source[1] and flt(frappe.db.get_value(*source, "distance_km"))
+	# the route's own km is measured from a company yard: a trip starting anywhere else is worked out from its sites
+	if fixed and frappe.db.get_value("Location", doc.start_yard, "is_company_yard"):
+		return flt(fixed + (road_km([doc.delivery_site, *back]) if back else 0), 1)
+	return road_km([doc.start_yard, doc.pickup_site, doc.delivery_site, *back])
+
+
+def road_km(sites):
 	points = []
 	for site in sites:
 		lat, lng = frappe.db.get_value("Location", site, ["latitude", "longitude"]) or (0, 0)
 		if not (lat and lng):
 			return 0
 		points.append((lat, lng))
+	factor = flt(frappe.get_cached_doc("Logiware Settings").road_factor or 1.3)
 	# shortcut: straight line x road factor; swap in a routing API (OSRM / Google Directions) here for real road km
-	return flt(sum(haversine_km(points[i], points[i + 1]) for i in range(len(points) - 1)) * flt(s.road_factor or 1.3), 1)
+	return flt(sum(haversine_km(a, b) for a, b in zip(points, points[1:])) * factor, 1)
+
+
+def last_drop(doc):
+	"""Where this vehicle's latest submitted order of the same day ended: its next trip usually starts there."""
+	if not (doc.vehicle and doc.order_date):
+		return None
+	rows = frappe.get_list("Material Supply Order", filters={"vehicle": doc.vehicle, "order_date": doc.order_date, "docstatus": 1},
+		fields=["name", "delivery_site"], order_by="creation desc", limit=1)
+	return rows[0] if rows else None
 
 
 @frappe.whitelist()
@@ -280,4 +298,4 @@ def preview(doc):
 	if d.vehicle and not d.driver:
 		d.driver = frappe.db.get_value("Vehicle", d.vehicle, "employee")
 	d.calculate_costs()
-	return d.as_dict()
+	return {**d.as_dict(), "last_drop": last_drop(d)}

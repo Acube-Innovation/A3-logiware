@@ -57,7 +57,7 @@ def site(name, lat, lng, **flags):
 
 def masters(rnd):
 	frappe.db.set_single_value("Logiware Settings", {"company": COMPANY, "cost_per_km": 0.37, "driver_cost_per_trip": 82.5,
-		"vehicle_depreciation_per_trip": 13, "road_factor": 1.3, "count_return_leg": 0})
+		"vehicle_depreciation_per_trip": 13, "road_factor": 1.3})
 	site(KHUMRA, 21.37, 39.22, is_company_yard=1, party_type="Company", party=COMPANY)
 	site(HAZARAT, 21.45, 39.27, is_company_yard=1, party_type="Company", party=COMPANY)
 	frappe.db.set_single_value("Logiware Settings", "default_start_yard", KHUMRA)
@@ -155,7 +155,7 @@ def contracts():
 
 # ---------------- orders ----------------
 def new_order(**kw):
-	d = frappe.get_doc({"doctype": MSO, "company": COMPANY, "start_yard": KHUMRA, "return_yard": KHUMRA, **kw})
+	d = frappe.get_doc({"doctype": MSO, "company": COMPANY, "start_yard": KHUMRA, **kw})
 	if not d.get("driver"):
 		d.driver = frappe.db.get_value("Vehicle", d.vehicle, "employee")
 	d.insert(ignore_permissions=True)

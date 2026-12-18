@@ -234,7 +234,7 @@ const Orders = {
 /* ---------------- Order screen (new / draft) ---------------- */
 const BLANK = () => ({
 	provision: "Drop & Ship", supply_route: "", rate_contract: "", order_date: today(), department: "Material Supply",
-	start_yard: state.boot.settings.default_start_yard || "", return_yard: state.boot.settings.default_start_yard || "",
+	start_yard: state.boot.settings.default_start_yard || "", return_yard: "",
 	pickup_party_type: "Supplier", pickup_party: "", pickup_site: "", pickup_item: "", pickup_qty: 1, pickup_ref: "",
 	delivery_party_type: "Customer", delivery_party: "", delivery_site: "", delivery_item: "", delivery_qty: "", delivery_ref: "",
 	vehicle: "", driver: "", sale_rate: 0, buy_rate: 0, distance_km: 0,
@@ -255,6 +255,24 @@ const OrderForm = {
 			const own = b.sites.filter((s) => s.party_type === type && s.party === party);
 			return own.length ? own : b.sites.filter((s) => !s.is_company_yard && !s.is_dumpyard);
 		};
+		// the start point is one Location; the type and customer only narrow the list
+		const start = reactive({ type: "Company", customer: "" });
+		const syncStart = () => {
+			const s = b.sites.find((x) => x.name === doc.start_yard);
+			if (s) Object.assign(start, { type: s.is_company_yard ? "Company" : s.is_dumpyard ? "Dumpyard" : "Customer", customer: s.party_type === "Customer" ? s.party || "" : "" });
+		};
+		const startSites = computed(() => {
+			if (start.type !== "Customer") return sitesFor(start.type);
+			const open = b.sites.filter((s) => !s.is_company_yard && !s.is_dumpyard && s.party_type !== "Supplier");
+			const own = open.filter((s) => start.customer && s.party_type === "Customer" && s.party === start.customer);
+			return own.length ? own : open;
+		});
+		const pickStart = (type, customer = "") => {
+			Object.assign(start, { type, customer });
+			const own = customer && startSites.value.every((s) => s.party === customer) ? startSites.value : [];
+			doc.start_yard = type === "Company" ? b.settings.default_start_yard || "" : own.length === 1 ? own[0].name : "";
+		};
+		const startFrom = (site) => { doc.start_yard = site; syncStart(); };
 		const uom = (item) => (b.items.find((i) => i.name === item) || {}).stock_uom || "";
 		const driverName = computed(() => (b.drivers.find((x) => x.name === doc.driver) || {}).employee_name || "");
 		const vehicleDrivers = computed(() => {
@@ -271,11 +289,13 @@ const OrderForm = {
 		});
 
 		// the server is the one place rates, distance and profit are worked out
-		let t, seq = 0;
-		const refresh = (clear = []) => {
+		let t, seq = 0, pending = new Set(); // fields to refill, gathered while several changes wait for one call
+		const refresh = (fields = []) => {
+			fields.forEach((f) => pending.add(f));
 			clearTimeout(t);
 			t = setTimeout(async () => {
-				const mine = ++seq;
+				const mine = ++seq, clear = [...pending];
+				pending.clear();
 				const body = Object.assign({ doctype: "Material Supply Order", company: b.company }, doc);
 				clear.forEach((k) => (body[k] = k.endsWith("rate") || k === "distance_km" ? 0 : ""));
 				try {
@@ -296,6 +316,7 @@ const OrderForm = {
 			}
 			const qr = state.query && state.query.get("route");
 			if (qr && !props.name) { doc.provision = "Predefined Route"; doc.supply_route = qr; }
+			syncStart();
 			loaded.value = true;
 			refresh(qr ? ROUTE_FIELDS : []);
 			watch(() => doc.provision, () => { doc.supply_route = ""; doc.rate_contract = ""; });
@@ -307,8 +328,9 @@ const OrderForm = {
 			watch(() => doc.delivery_party, () => { const s = sitesFor("Customer", doc.delivery_party); if (s.length === 1) doc.delivery_site = s[0].name; refresh(["sale_rate"]); });
 			watch(() => doc.pickup_item, () => refresh(["buy_rate"]));
 			watch(() => doc.delivery_item, () => refresh(["sale_rate"]));
-			watch(() => [doc.start_yard, doc.pickup_site, doc.delivery_site, doc.return_yard], () => refresh(doc.supply_route || doc.rate_contract ? [] : ["distance_km"]));
-			watch(() => doc.vehicle, (v) => { const veh = b.vehicles.find((x) => x.name === v); if (veh) doc.driver = veh.employee || ""; });
+			watch(() => [doc.start_yard, doc.pickup_site, doc.delivery_site, doc.return_yard], () => refresh(["distance_km"]));
+			watch(() => doc.vehicle, (v) => { const veh = b.vehicles.find((x) => x.name === v); if (veh) doc.driver = veh.employee || ""; refresh(); });
+			watch(() => doc.order_date, () => refresh());
 			watch(() => [doc.pickup_qty, doc.delivery_qty, doc.sale_rate, doc.buy_rate, doc.distance_km], () => refresh());
 		});
 
@@ -318,7 +340,7 @@ const OrderForm = {
 			go("orders/" + d.name);
 		});
 		const contract = computed(() => b.contracts.find((c) => c.name === doc.rate_contract));
-		return { b, doc, calc, loaded, yards, parties, sitesFor, uom, driverName, vehicleDrivers, nextDocs, save, money, state, contract };
+		return { b, doc, calc, loaded, yards, parties, sitesFor, uom, driverName, vehicleDrivers, nextDocs, save, money, state, contract, start, startSites, pickStart, startFrom };
 	},
 	template: `
 	<div v-if="loaded" class="order-wrap">
@@ -342,8 +364,11 @@ const OrderForm = {
 				<div class="sub" v-if="contract" style="margin-top:8px">Runs {{ contract.from_date }} to {{ contract.to_date }}. Loads are billed together at period end, so no Sales Order is raised per load.</div>
 			</div></div>
 
-			<div class="card blk" style="--c:var(--navy)"><h3><Icon class="hi" name="pin" style="--c:var(--orange)"/><span class="tag">Start</span> Start point <span class="sub">used for mileage only</span></h3><div class="body fields">
-				<label class="f"><span>Company yard</span><select v-model="doc.start_yard"><option value="">Select…</option><option v-for="s in yards" :value="s.name">{{ s.name }}</option></select></label>
+			<div class="card blk" style="--c:var(--navy)"><h3><Icon class="hi" name="pin" style="--c:var(--orange)"/><span class="tag">Start</span> Start point <span class="sub">used for mileage only</span><span class="spacer"></span>
+				<div class="seg" role="group" aria-label="Start from"><button v-for="t in ['Customer','Company','Dumpyard']" :class="{ on: start.type === t }" @click="pickStart(t)">{{ t }}</button></div></h3><div class="body fields">
+				<label class="f" v-if="start.type === 'Customer'"><span>Customer</span><select :value="start.customer" @change="pickStart('Customer', $event.target.value)"><option value="">Any customer</option><option v-for="p in b.customers" :value="p">{{ p }}</option></select></label>
+				<label class="f"><span>{{ { Company: 'Company yard', Customer: 'Site', Dumpyard: 'Dumpyard' }[start.type] }}</span><select v-model="doc.start_yard"><option value="">Select…</option><option v-for="s in startSites" :value="s.name">{{ s.name }}</option></select></label>
+				<div class="sub" v-if="calc.last_drop && calc.last_drop.delivery_site !== doc.start_yard" style="grid-column:1/-1">This vehicle's last drop that day: <b>{{ calc.last_drop.delivery_site }}</b> ({{ calc.last_drop.name }}) <button class="btn sm" @click="startFrom(calc.last_drop.delivery_site)">Start from here</button></div>
 			</div></div>
 
 			<div class="card blk" style="--c:var(--orange)"><h3><Icon class="hi" name="pin" style="--c:var(--orange)"/><span class="tag">Pickup</span> Pickup point <span class="spacer"></span>
@@ -372,7 +397,7 @@ const OrderForm = {
 				<label class="f"><span>Vehicle (plate)</span><Combo :options="b.vehicles.map((v) => ({ value: v.name, label: v.plate_full }))" v-model="doc.vehicle" placeholder="Type a plate"/></label>
 				
 				<label class="f"><span>Driver</span><select v-model="doc.driver"><option value="">Select…</option><option v-for="d in vehicleDrivers" :value="d.name">{{ d.employee_name }}{{ d.default_vehicle === doc.vehicle && doc.vehicle ? ' ★' : '' }}</option></select></label>
-				<label class="f"><span>Return point</span><select v-model="doc.return_yard"><option value="">Select…</option><option v-for="s in yards" :value="s.name">{{ s.name }}</option></select></label>
+				<label class="f"><span>Return point</span><select v-model="doc.return_yard"><option value="">No return</option><option v-for="s in yards" :value="s.name">{{ s.name }}</option></select></label>
 				<label class="f"><span>Distance (km)</span><input type="number" step="any" v-model.number="doc.distance_km"></label>
 			</div></div>
 		</div>
@@ -442,8 +467,8 @@ const OrderView = {
 					<div class="route-line" style="margin-top:22px">
 						<div class="stop" style="--c:var(--navy)"><div class="dot"></div><b>{{ o.start_yard }}</b><span class="sub">Start</span></div><div class="bar"></div>
 						<div class="stop" style="--c:var(--orange)"><div class="dot"></div><b>{{ o.pickup_site }}</b><span class="sub">{{ o.pickup_party }}</span></div><div class="bar"></div>
-						<div class="stop" style="--c:var(--blue)"><div class="dot"></div><b>{{ o.delivery_site }}</b><span class="sub">{{ o.delivery_party || 'Dumpyard' }}</span></div><div class="bar"></div>
-						<div class="stop" style="--c:var(--amber)"><div class="dot"></div><b>{{ o.return_yard }}</b><span class="sub">Return</span></div>
+						<div class="stop" style="--c:var(--blue)"><div class="dot"></div><b>{{ o.delivery_site }}</b><span class="sub">{{ o.delivery_party || 'Dumpyard' }}</span></div><template v-if="o.return_yard"><div class="bar"></div>
+						<div class="stop" style="--c:var(--amber)"><div class="dot"></div><b>{{ o.return_yard }}</b><span class="sub">Return</span></div></template>
 					</div>
 				</div></div>
 				<div class="grid g2">

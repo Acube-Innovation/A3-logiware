@@ -2,7 +2,7 @@
 frappe.ui.form.on("Material Supply Order", {
 	setup(frm) {
 		const yard = () => ({ filters: { is_company_yard: 1 } });
-		frm.set_query("start_yard", yard);
+		frm.set_query("start_yard", () => ({ filters: { party_type: ["!=", "Supplier"] } }));
 		frm.set_query("return_yard", yard);
 		frm.set_query("pickup_site", () =>
 			frm.doc.pickup_party_type === "Company"
@@ -50,6 +50,7 @@ frappe.ui.form.on("Material Supply Order", {
 	pickup_item: (frm) => refill(frm, ["buy_rate"]),
 	delivery_item: (frm) => refill(frm, ["sale_rate"]),
 	start_yard: (frm) => refill(frm, ["distance_km"]),
+	return_yard: (frm) => refill(frm, ["distance_km"]),
 	pickup_site: (frm) => refill(frm, ["distance_km"]),
 	delivery_site: (frm) => refill(frm, ["distance_km"]),
 	pickup_qty: (frm) => refill(frm, []),
