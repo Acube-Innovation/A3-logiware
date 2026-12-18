@@ -5,7 +5,7 @@ from frappe.utils import flt, nowdate
 
 from a3_logiware import transport as api
 from a3_logiware.demo import install_transport_demo as demo
-from a3_logiware.setup import COMPANY, setup_company
+from a3_logiware.setup import COMPANY, setup_company, setup_defaults
 
 CUST, OTHER = "Unibeton ReadyMix Co. (Dabhan)", "Al-Kifah Co. (Falasteen Br.)"
 PORT, IND2, KHUMRAH = "Jeddah Islamic Port", "Jeddah 2nd Industrial City", "Al Khumrah Industrial"
@@ -144,6 +144,18 @@ class TestTransport(FrappeTestCase):
 		mr = api.material_request(mr.name)
 		self.assertEqual((mr.status, mr.transport_booking), ("Open", None))
 		self.assertEqual(api.cancel_material_request(mr.name).status, "Cancelled")
+
+	def test_setup_fills_only_blank_settings(self):
+		stored = lambda f: frappe.db.get_single_value("Logiware Settings", f, cache=False)
+		frappe.db.delete("Singles", {"doctype": "Logiware Settings"})  # a new site: never saved
+		frappe.clear_document_cache("Logiware Settings")
+		setup_defaults()
+		self.assertEqual([stored(f) for f in ("company", "cargo_item_group", "service_item_group", "transport_item", "cost_per_km", "driver_cost_per_trip")],
+			[COMPANY, "Cargo", "Additional Services", "Transportation Charges", 0.37, 82.5])
+		self.assertTrue(api.create_cargo_item("Setup Test Material")["name"])
+		frappe.db.set_single_value("Logiware Settings", {"cargo_item_group": None, "service_item_group": "Services", "cost_per_km": 0})
+		setup_defaults()
+		self.assertEqual([stored(f) for f in ("cargo_item_group", "service_item_group", "cost_per_km")], ["Cargo", "Services", 0])
 
 	def test_add_cargo_material(self):
 		it = api.create_cargo_item("  Precast   Slabs ")

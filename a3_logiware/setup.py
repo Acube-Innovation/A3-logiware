@@ -50,6 +50,38 @@ def after_migrate():
 			frappe.get_doc({"doctype": "UOM", "uom_name": uom, "must_be_whole_number": int(uom == "Trip")}).insert(ignore_permissions=True)
 	grant_permissions()
 	apply_branding()
+	setup_defaults()
+
+
+def setup_defaults(args=None):
+	"""Fills the Logiware Settings the transport screens cannot work without. Only blank ones: a value picked in Desk stays."""
+	root = frappe.db.get_value("Item Group", {"is_group": 1, "parent_item_group": ["is", "not set"]})
+	if not root or not frappe.db.exists("UOM", "Nos"):
+		return  # ERPNext's setup wizard has not run yet; its setup_wizard_complete hook calls this again
+	s = frappe.get_doc("Logiware Settings")
+
+	def group(name):
+		if not frappe.db.exists("Item Group", name):
+			frappe.get_doc({"doctype": "Item Group", "item_group_name": name, "parent_item_group": root}).insert(ignore_permissions=True)
+		return name
+
+	blank = {}
+	if not s.company and (company := frappe.defaults.get_global_default("company")):
+		blank["company"] = company
+	if not s.cargo_item_group:
+		blank["cargo_item_group"] = group("Cargo")
+	if not s.service_item_group:
+		blank["service_item_group"] = group("Additional Services")
+	if not s.transport_item:
+		item = "Transportation Charges"
+		if not frappe.db.exists("Item", item):
+			frappe.get_doc({"doctype": "Item", "item_code": item, "item_name": item, "item_group": group("Transport Services"), "stock_uom": "Nos",
+				"is_stock_item": 0, "include_item_in_manufacturing": 0}).insert(ignore_permissions=True)
+		blank["transport_item"] = item
+	if blank:
+		# save the whole document: on a new site its defaults (company, trip costs, map) are not stored until the first save
+		s.update(blank)
+		s.save(ignore_permissions=True)
 
 
 def grant_permissions():
